@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8/3 Special 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Quicksand',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #ffd6e7,
+      #ffd6e7 20px,
+      #ffc2db 20px,
+      #ffc2db 40px
+    );
+}
+
+.container{
+  width:850px;
+  height:500px;
+  background:#f9d6e5;
+  border-radius:30px;
+  display:flex;
+  padding:40px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+}
+
+.left{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.left img{
+  width:280px;
+  height:380px;
+  object-fit:cover;
+  border-radius:20px;
+  border:5px solid white;
+}
+
+.right{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.heart{
+  font-size:28px;
+  color:#ff2e88;
+  margin-bottom:10px;
+}
+
+.dots{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#f8a5c2;
+  opacity:0.4;
+}
+
+.dot.active{
+  opacity:1;
+  background:#ff2e88;
+}
+
+.keypad{
+  display:grid;
+  grid-template-columns:repeat(3,70px);
+  gap:15px;
+}
+
+.key{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:600;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.key:hover{
+  background:#ffb6d5;
+}
+
+.delete{
+  background:#ffe4ef;
+}
+
+.speaker{
+  position:absolute;
+  top:20px;
+  left:20px;
+  font-size:20px;
+  cursor:pointer;
+}
+@keyframes bounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4); }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.dot.active {
+  opacity: 1;
+  background: #ff2e88;
+  animation: bounce 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+
+
+
+<div class="container">
+
+  <div class="left">
+    <!-- Thay ảnh của bạn vào đây -->
+    <img src="your-image.jpg" alt="Ảnh">
+  </div>
+
+  <div class="right">
+
+    <div class="heart">💗</div>
+
+    <div class="dots" id="dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="keypad">
+      <div class="key" onclick="press(1)">1</div>
+      <div class="key" onclick="press(2)">2</div>
+      <div class="key" onclick="press(3)">3</div>
+      <div class="key" onclick="press(4)">4</div>
+      <div class="key" onclick="press(5)">5</div>
+      <div class="key" onclick="press(6)">6</div>
+      <div class="key" onclick="press(7)">7</div>
+      <div class="key" onclick="press(8)">8</div>
+      <div class="key" onclick="press(9)">9</div>
+      <div></div>
+      <div class="key" onclick="press(0)">0</div>
+      <div class="key delete" onclick="remove()">⌫</div>
+    </div>
+
+  </div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let password = "";
+const correctPassword = "0792";
+
+function press(num){
+  if(password.length < 4){
+    password += num;
+    updateDots();
+  }
+
+  if(password.length === 4){
+    setTimeout(checkPassword,300);
+  }
+}
+
+function remove(){
+  password = password.slice(0,-1);
+  updateDots();
+}
+
+function updateDots(){
+  const dots = document.querySelectorAll(".dot");
+
+  dots.forEach((dot,index)=>{
+    if(index < password.length){
+      dot.classList.remove("active");
+      void dot.offsetWidth; // reset animation
+      dot.classList.add("active");
+    }else{
+      dot.classList.remove("active");
+    }
+  });
+}
+
+function checkPassword(){
+  if(password === correctPassword){
+    window.location.href = "home.html";
+  }else{
+    alert("Sai mật khẩu rồi 🥺");
+    password="";
+    updateDots();
+  }
+}
+
+function toggleMusic(){
+  const music = document.getElementById("bgMusic");
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+}
+</script>
+
+</body>
+</html>
